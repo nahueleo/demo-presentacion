@@ -117,9 +117,9 @@ function renderDashboard() {
   activeCharts.push(new Chart(document.getElementById('chartCashflow'), {
     type:'bar',
     data:{ labels: cf.labels, datasets:[
-      { label:'Operativo',    data: cf.operativo,    backgroundColor:'#6c8cff' },
-      { label:'Inversión',    data: cf.inversion,    backgroundColor:'#f5a524' },
-      { label:'Financiación', data: cf.financiacion, backgroundColor:'#4dd4ac' },
+      { label:'Operativo',    data: cf.operativo,    backgroundColor:'#22c55e' },
+      { label:'Inversión',    data: cf.inversion,    backgroundColor:'#7c3aed' },
+      { label:'Financiación', data: cf.financiacion, backgroundColor:'#1f75e4' },
     ]},
     options: chartOpts({stacked:true})
   }));
@@ -128,7 +128,7 @@ function renderDashboard() {
     type:'bar',
     data:{ labels: DATA.ingresoEgresoMes.labels, datasets:[
       { label:'Monto', data: DATA.ingresoEgresoMes.values,
-        backgroundColor: DATA.ingresoEgresoMes.values.map(v=> v>=0 ? '#4dd4ac' : '#ef4444') }
+        backgroundColor: DATA.ingresoEgresoMes.values.map(v=> v>=0 ? '#22c55e' : '#e11d48') }
     ]},
     options: chartOpts({legend:false})
   }));
