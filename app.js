@@ -537,7 +537,7 @@ function renderReportes() {
     <div class="page-header">
       <div>
         <h1 class="page-title">Reportes</h1>
-        <div class="page-sub">Sumas y saldos · Balance · Resultados · Flujo de efectivo · Antigüedad de saldos</div>
+        <div class="page-sub">Reportes contables clásicos y métricas ERP operativas para dueños y gerentes</div>
       </div>
       <div class="toolbar">
         <select><option>Ejercicio 2026</option><option>Ejercicio 2025</option></select>
@@ -594,23 +594,41 @@ function renderReportes() {
     </div>
 
     <div class="panel" style="margin-top:20px">
-      <h3>Otros reportes disponibles</h3>
+      <h3>Reportes netamente contables</h3>
       <div class="grid-3" style="margin-top:0">
         ${[
-          ['Balance General','Activo · Pasivo · PN con análisis vertical y horizontal','reportes/balance'],
-          ['Flujo de Efectivo','Métodos directo e indirecto','reportes/cashflow'],
-          ['Estado de Evolución del PN','Variaciones por período','reportes/pn'],
-          ['Antigüedad CxC','Buckets 0-30 / 31-60 / 61-90 / +90','reportes/aged-cxc'],
-          ['Antigüedad CxP','Idem para cuentas a pagar','reportes/aged-cxp'],
+          ['Balance General','Activo · Pasivo · Patrimonio Neto con análisis vertical y horizontal','reportes/balance'],
+          ['Estado de Resultados','Ingresos, costos y resultado neto','reportes/pn'],
+          ['Flujo de Efectivo','Directo / indirecto y saldo de caja','reportes/cashflow'],
+          ['Antigüedad de saldos CxC','Buckets 0-30 / 31-60 / 61-90 / +90','reportes/aged-cxc'],
+          ['Antigüedad de saldos CxP','Buckets para cuentas a pagar','reportes/aged-cxp'],
           ['Conciliación bancaria','Matching automático por importe + fecha','reportes/conciliacion'],
-          ['Rentabilidad por Sucursal','Ranking + benchmark interno','reportes/rent-sucursal'],
-          ['Rentabilidad por BU','Margen, contribución y eficiencia','reportes/rent-bu'],
-          ['Análisis de gastos','Drill-down hasta el asiento','reportes/gastos'],
-          ['Presupuesto vs Real','Desvíos por categoría','reportes/presupuesto'],
+          ['Presupuesto vs Real','Desvíos por centro de costo y cuenta','reportes/presupuesto'],
           ['Reporte fiscal IVA','Compras y ventas del período','reportes/iva'],
         ].map(([t,d,r])=>`
           <div class="rule-line"><strong>${t}</strong><div class="muted" style="font-size:12px">${d}</div>
             <a href="#/${r}" class="btn" style="margin-top:8px; display:inline-block; text-decoration:none">Abrir →</a></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:24px">
+      <h3>Reportes ERP y operativos</h3>
+      <div class="grid-3" style="margin-top:0">
+        ${[
+          ['Margen por producto / servicio','Costos variables, márgenes y contribución',''],
+          ['Análisis de clientes','Ticket promedio, frecuencia y concentración',''],
+          ['Punto de equilibrio','Ventas mínimas necesarias para cubrir costos fijos',''],
+          ['Tendencias de ventas','Crecimiento histórico y proyección simple',''],
+          ['Eficiencia operativa','Ingresos por empleado y costos de operación',''],
+          ['Gastos por categoría','Comparación de partidas de costo',''],
+          ['ROI por proyecto / inversión','Retorno y payback estimado',''],
+          ['Benchmarks sectoriales','Comparativo con métricas del mercado',''],
+          ['Simulador de decisiones','Impacto de precio y volumen en utilidades',''],
+          ['Rentabilidad por Sucursal','Margen y contribución por ubicación','reportes/rent-sucursal'],
+          ['Rentabilidad por BU','Margen y eficiencia por unidad de negocio','reportes/rent-bu'],
+        ].map(([t,d,r])=>`
+          <div class="rule-line"><strong>${t}</strong><div class="muted" style="font-size:12px">${d}</div>
+            ${r ? `<a href="#/${r}" class="btn" style="margin-top:8px; display:inline-block; text-decoration:none">Abrir →</a>` : `<button class="btn btn-ghost" style="margin-top:8px; opacity:.7; cursor: default">Próximo</button>`}</div>`).join('')}
       </div>
     </div>
   `;
